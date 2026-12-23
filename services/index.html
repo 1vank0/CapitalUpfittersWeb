@@ -7,8 +7,7 @@
   Design system: Manrope + Inter, locked brand: blue #0066fc identity, yellow #fcd800 actions (see base.css), pill buttons. See DESIGN.md.
 -->
 <meta charset="UTF-8">
-<link rel="icon" type="image/svg+xml" href="../favicon.svg">
-<link rel="shortcut icon" href="../favicon.svg">
+
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Full Vehicle Upfit Services Rockville MD | Capital Upfitters</title>
 <meta name="description" content="Full vehicle upfit services installed in Rockville, MD by an authorized Patriot Liner dealer. Same-week availability. Request installed pricing.">
@@ -29,211 +28,10 @@
 <meta name="twitter:description" content="Full vehicle upfit services installed in Rockville, MD by an authorized Patriot Liner dealer. Same-week availability. Request installed pricing.">
 <meta name="twitter:image" content="https://www.capitalupfitters.com/og.png">
 
-<!-- Fonts -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Fonts (async; display=swap on Google CSS URL) -->
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap"></noscript>
 <link rel="stylesheet" href="../base.css">
 <link rel="stylesheet" href="../style.css">
 <link rel="stylesheet" href="../brand-tokens.css">
 <link rel="stylesheet" href="../ux-10k.css">
-
-<style>
-/* ── SERVICES HUB PAGE ──────────────────────────────────── */
-
-/* Page hero gradient */
-.svc-hero-bg {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(135deg, #111827 0%, #1a2742 55%, #203055 100%);
-}
-.svc-hero-bg::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
-  background-size: 80px 80px;
-  pointer-events: none;
-}
-
-/* Enhanced service card for hub (taller, with price) */
-.service-hub-card {
-  position: relative;
-  border-radius: var(--radius-2xl);
-  overflow: hidden;
-  height: 360px;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  text-decoration: none;
-  box-shadow: var(--shadow-md);
-  transition: transform var(--transition-base), box-shadow var(--transition-base);
-}
-.service-hub-card:hover {
-  transform: translateY(-5px);
-  box-shadow: var(--shadow-xl);
-}
-.service-hub-card-bg {
-  position: absolute;
-  inset: 0;
-  transition: transform var(--transition-slow);
-}
-.service-hub-card:hover .service-hub-card-bg {
-  transform: scale(1.04);
-}
-.service-hub-card-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to top, rgba(10,10,11,0.96) 0%, rgba(10,10,11,0.82) 45%, rgba(10,10,11,0.35) 80%, rgba(10,10,11,0.15) 100%);
-}
-.service-hub-card-body {
-  position: relative;
-  z-index: 2;
-  padding: var(--space-7);
-}
-.service-hub-card-eyebrow {
-  font-family: var(--font-display);
-  font-size: var(--text-xs);
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: rgba(255,255,255,0.65);
-  margin-bottom: var(--space-2);
-}
-.service-hub-card-title {
-  font-family: var(--font-display);
-  font-size: clamp(var(--text-2xl), 2.2vw, var(--text-3xl));
-  font-weight: 800;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: #fff;
-  line-height: 1.1;
-  margin-bottom: var(--space-2);
-}
-.service-hub-card-desc {
-  font-size: var(--text-sm);
-  color: rgba(255,255,255,0.6);
-  line-height: 1.5;
-  font-family: var(--font-body);
-  font-weight: 400;
-  letter-spacing: 0;
-  text-transform: none;
-  margin-bottom: var(--space-4);
-}
-.service-hub-card-price {
-  font-family: var(--font-display);
-  font-size: var(--text-sm);
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: rgba(255,255,255,0.65);
-  margin-bottom: var(--space-4);
-}
-.service-hub-card-price strong {
-  color: #fff;
-  font-size: var(--text-xl);
-  letter-spacing: -0.01em;
-}
-.service-hub-card-link {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  font-family: var(--font-display);
-  font-size: var(--text-xs);
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: #fff;
-  padding: 0.6rem 1.4rem;
-  border: 1px solid rgba(255,255,255,0.35);
-  border-radius: var(--radius-pill);
-  transition: all var(--transition-base);
-}
-.service-hub-card:hover .service-hub-card-link {
-  background: #fff;
-  color: var(--color-text);
-  border-color: #fff;
-}
-
-/* Gradient backgrounds — service cards */
-.svc-bg-bedliner  { background: linear-gradient(160deg, #1e2c3a 0%, #111827 100%); }
-.svc-bg-hitch     { background: linear-gradient(160deg, #1a2742 0%, #0f1825 100%); }
-.svc-bg-ceramic   { background: linear-gradient(160deg, #203055 0%, #162240 100%); }
-.svc-bg-under     { background: linear-gradient(160deg, #1c2535 0%, #111827 100%); }
-.svc-bg-tonneau   { background: linear-gradient(160deg, #192438 0%, #0d1520 100%); }
-.svc-bg-boards    { background: linear-gradient(160deg, #1e2c45 0%, #111827 100%); }
-.svc-bg-shells    { background: linear-gradient(160deg, #1a2e20 0%, #0f1f14 100%); }
-.svc-bg-toolbox   { background: linear-gradient(160deg, #2a1f10 0%, #1a1208 100%); }
-.svc-bg-suspend   { background: linear-gradient(160deg, #1f1a2e 0%, #14102a 100%); }
-.svc-bg-exterior  { background: linear-gradient(160deg, #2e1a1a 0%, #1a0f0f 100%); }
-.svc-bg-lighting  { background: linear-gradient(160deg, #1a2435 0%, #0d1825 100%); }
-
-/* Services grid overrides */
-.services-hub-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: var(--space-6);
-  margin-top: var(--space-12);
-}
-
-/* Why compact cards */
-.why-compact-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: var(--space-6);
-  margin-top: var(--space-10);
-}
-.why-compact-card {
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-xl);
-  padding: var(--space-8) var(--space-6);
-  text-align: center;
-  transition: all var(--transition-base);
-}
-.why-compact-card:hover {
-  border-color: var(--color-brand);
-  transform: translateY(-3px);
-  box-shadow: var(--shadow-md);
-}
-.why-compact-icon {
-  width: 52px;
-  height: 52px;
-  border-radius: var(--radius-lg);
-  background: var(--color-brand-soft);
-  color: var(--color-brand-text);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin: 0 auto var(--space-5);
-}
-.why-compact-title {
-  font-family: var(--font-display);
-  font-size: var(--text-lg);
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--color-text);
-  margin-bottom: var(--space-2);
-}
-.why-compact-desc {
-  font-size: var(--text-sm);
-  color: var(--color-text-muted);
-  line-height: 1.6;
-}
-
-@media (max-width: 900px) {
-  .services-hub-grid { grid-template-columns: repeat(2, 1fr); }
-  .why-compact-grid { grid-template-columns: 1fr; max-width: 480px; margin-inline: auto; }
-}
-@media (max-width: 560px) {
-  .services-hub-grid { grid-template-columns: 1fr; }
-}
-</style>
 
 <script type="application/ld+json">
 {
@@ -259,699 +57,150 @@
   <script src="/lead-form.js" defer></script>
 
 <script src="/analytics.js" defer></script>
+<script src="/catalog.js" defer></script>
+<link rel="icon" type="image/svg+xml" href="/assets/showroom/shield.svg">
+<link rel="preload" href="/assets/fonts/manrope-latin.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/shop.css">
+<script src="/shop.js" defer></script>
+<noscript><style>@media(max-width:930px){.shop-menu{display:none}.shop-links{display:flex;position:relative;inset:auto;order:3;width:100%}.shop-nav{flex-wrap:wrap}.shop-header{position:static}}#shop-finder,.shop-filters{display:none}</style></noscript>
 </head>
-<body>
+<body class="shop-page">
 <a class="skip-link" href="#main">Skip to content</a>
-
-<!-- ANNOUNCE BAR -->
-<div class="announce-bar" id="announce-bar">
-  Same-week appointments available &mdash; <a href="tel:+13013041419">(301) 304-1419</a>
-  <button class="announce-close" onclick="document.getElementById('announce-bar').remove()" aria-label="Close">&times;</button>
-</div>
-
-<!-- NAV (../ prefix for /services/ subdir) -->
-<nav class="nav" id="nav" role="navigation" aria-label="Main navigation">
-  <div class="nav-inner">
-    <a href="../index.html" class="nav-logo" aria-label="Capital Upfitters home">
-      <div class="nav-logo-mark">
-        <svg width="20" height="20" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-          <path d="M18 3L4 10v8c0 8.3 5.9 16.1 14 18 8.1-1.9 14-9.7 14-18v-8L18 3z" fill="#fff"/>
-        </svg>
-      </div>
-      <div class="nav-logo-text">Capital<span>Upfitters</span></div>
+<header class="shop-header" id="nav">
+  <div class="shop-width shop-nav">
+    <a class="shop-brand" href="/" aria-label="Capital Upfitters home">
+      <img src="/assets/showroom/shield.svg" alt="" width="44" height="44">
+      <span>Capital Upfitters</span>
     </a>
-    <ul class="nav-links">
-      <!-- SERVICES mega-dropdown -->
-      <li class="nav-item">
-        <a href="../services/">Services
-          <svg class="nav-chevron" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 3.5l3 3 3-3"/></svg>
-        </a>
-        <div class="nav-dropdown nav-mega" role="menu">
-          <!-- Bundle banner -->
-          <a href="../services/" class="nav-bundle-banner">
-            <span class="nav-bundle-star">★</span>
-            Most Popular Bundle — Bedliner + Tonneau Cover + Running Boards
-            <span class="nav-bundle-arrow">→</span>
-          </a>
-          <div class="nav-mega-cols">
-            <!-- Col A: Protection & Bedliners -->
-            <div class="nav-mega-col">
-              <div class="nav-mega-col-header nav-mega-col-header--gold">Protection &amp; Bedliners</div>
-              <a href="../services/bedliner.html">Spray-On Bedliners <span class="nav-mega-link-badge">★ Top Seller</span></a>
-              <a href="../services/bedliner.html#uv-plus">Patriot Liner UV+ Upgrade <span class="nav-mega-link-badge">Premium</span></a>
-              <a href="../services/ceramic-coating.html">Ceramic Coating &amp; PPF</a>
-              <a href="../services/undercoating.html">Undercoating &amp; Rust</a>
-              <a href="../services/window-tinting.html">Window Tinting</a>
-              <a href="../services/stealth-hitches.html">Stealth Hitch — Luxury &amp; EV <span class="nav-mega-link-badge" style="background:rgba(30,100,180,0.2);color:#60a5fa;">Preferred</span></a>
-              <a href="../services/mobile-detailing.html">Mobile Detailing</a>
-            </div>
-            <!-- Col B: Truck Accessories -->
-            <div class="nav-mega-col">
-              <div class="nav-mega-col-header nav-mega-col-header--orange">Truck Accessories</div>
-              <a href="../services/tonneau.html">Tonneau / Bed Covers <span class="nav-mega-link-badge">★ Bundle</span></a>
-              <a href="../services/running-boards.html">Running Boards &amp; Steps <span class="nav-mega-link-badge">★ Bundle</span></a>
-              <a href="../services/camper-shells.html">Camper Shells &amp; Caps</a>
-              <a href="../services/hitches.html">Hitches &amp; Towing</a>
-              <a href="../services/toolboxes.html">Toolboxes &amp; Storage</a>
-              <a href="../services/suspension.html">Suspension, Lifts &amp; Wheels</a>
-              <a href="../services/exterior.html">Exterior Accessories</a>
-              <a href="../services/lighting.html">LED Lighting</a>
-            </div>
-          </div>
-          <div class="nav-mega-footer">
-            <a href="../services/" class="nav-mega-footer-cta nav-mega-footer-cta--ghost">View All Services</a>
-            <a href="../rebates.html" class="nav-mega-footer-rebate">🏷 Rebates &amp; Offers</a>
-          </div>
-        </div>
-      </li>
-      <!-- FLEET & BUSINESS mega-dropdown -->
-      <li class="nav-item">
-        <a href="../fleet.html">Fleet &amp; Business
-          <svg class="nav-chevron" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 3.5l3 3 3-3"/></svg>
-        </a>
-        <div class="nav-dropdown nav-mega nav-mega-wide" role="menu">
-          <div class="nav-mega-cols">
-            <!-- Col A: Fleet Upfitting -->
-            <div class="nav-mega-col">
-              <div class="nav-mega-col-header nav-mega-col-header--blue">Fleet &amp; Van Builds</div>
-              <a href="../fleet.html#commercial">Commercial Fleet Solutions <span class="nav-mega-link-badge nav-mega-link-badge--blue">Accounts</span></a>
-              <a href="../fleet.html#commercial">Service Van Upfitting</a>
-              <a href="../fleet.html#commercial">Pickup Truck Fleet Builds</a>
-              <a href="../fleet.html#commercial">Ladder Racks &amp; Cargo</a>
-              <a href="../fleet.html#fleet">DOT &amp; Safety Compliance</a>
-              <a href="../fleet.html#fleet">First Responder &amp; EMS</a>
-              <a href="../services/commercial-wraps.html">Fleet Branding &amp; Wraps</a>
-            </div>
-            <!-- Col B: Fleet Protection -->
-            <div class="nav-mega-col">
-              <div class="nav-mega-col-header nav-mega-col-header--orange">Fleet Protection</div>
-              <a href="../services/bedliner.html">Fleet Bedliners</a>
-              <a href="../services/undercoating.html">Fleet Undercoating</a>
-              <a href="../services/window-tinting.html">Fleet Window Tinting</a>
-              <a href="../services/industrial-coatings.html">Industrial &amp; Protective Coatings <span class="nav-mega-link-badge">Mobile App</span></a>
-            </div>
-          </div>
-          <div class="nav-mega-footer">
-            <a href="../fleet.html" class="nav-mega-footer-cta nav-mega-footer-cta--primary">Open Fleet Account</a>
-            <a href="../quote.html?service=fleet" class="nav-mega-footer-cta nav-mega-footer-cta--ghost">Get Fleet Quote</a>
-          </div>
-        </div>
-      </li>
-      <!-- INDUSTRIAL — direct link, no dropdown -->
-      <li>
-        <a href="../services/industrial-coatings.html" class="nav-industrial-link">Industrial</a>
-      </li>
-      <!-- DEALER & GOV — small dropdown -->
-      <li class="nav-item">
-        <a href="../dealer-government.html">Dealer &amp; Gov
-          <svg class="nav-chevron" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 3.5l3 3 3-3"/></svg>
-        </a>
-        <div class="nav-dropdown" role="menu" style="left: auto; right: 0; transform: translateX(0) translateY(-6px);">
-          <span class="nav-dropdown-label">For Dealerships</span>
-          <a href="../dealer-government.html#dealer">Pre-Delivery Upfitting</a>
-          <a href="../dealer-government.html#dealer">Dealer Ceramic &amp; PPF</a>
-          <a href="../dealer-government.html#dealer">Dealer Account Setup</a>
-          <div class="nav-dropdown-divider"></div>
-          <span class="nav-dropdown-label">For Government &amp; Municipal</span>
-          <a href="../dealer-government.html#government">Government Fleet Solutions</a>
-          <a href="../dealer-government.html#government">DOT &amp; EMS Upfitting</a>
-          <a href="../dealer-government.html#government">Protective Coatings / GSA</a>
-          <div class="nav-dropdown-divider"></div>
-          <a href="../dealer-government.html" style="color: rgba(255,255,255,0.65); font-size: 11px;">Apply for Account →</a>
-        </div>
-      </li>
-      <li><a href="../gallery.html">Gallery</a></li>
-      <li><a href="../contact.html">Contact</a></li>
-    </ul>
-    <div class="nav-actions">
-      <a href="https://upfit-portal-58190af9.base44.app/PortalChoice" target="_blank" rel="noopener noreferrer" class="nav-portal-link">Portal Login</a>
-      <a href="../quote.html" class="nav-cta">Get a Quote</a>
-    </div>
-    <button class="nav-hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="nav-mobile">
-      <span></span><span></span><span></span>
+    <button type="button" class="shop-menu" aria-label="Open menu" aria-controls="shop-links" aria-expanded="false">
+      <svg viewBox="0 0 24 24" width="25" height="25" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg>
     </button>
-  </div>
-</nav>
-
-<!-- MOBILE NAV -->
-<div class="nav-mobile" id="nav-mobile" role="dialog" aria-label="Mobile menu">
-  <button class="nav-mobile-close" id="nav-close" aria-label="Close menu">&times;</button>
-  <nav class="nav-mobile-links">
-
-    <div class="nav-mobile-section">
-      <button class="nav-mobile-section-trigger" aria-expanded="false" data-target="mob-services" aria-controls="mob-services">
-        Services
-        <svg class="nav-mobile-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
-      </button>
-      <div class="nav-mobile-section-body" id="mob-services">
-        <div class="nav-mobile-group-label nav-mobile-group-label--gold">&#9733; Bundle: Bedliner + Tonneau + Running Boards</div>
-        <a href="../services/bedliner.html" class="nav-mobile-sub-link">Spray-On Bedliners <span class="nav-mobile-sub-badge">Top Seller</span></a>
-        <a href="../services/tonneau.html" class="nav-mobile-sub-link">Tonneau / Bed Covers <span class="nav-mobile-sub-badge">Bundle</span></a>
-        <a href="../services/running-boards.html" class="nav-mobile-sub-link">Running Boards &amp; Steps <span class="nav-mobile-sub-badge">Bundle</span></a>
-        <div class="nav-mobile-group-label">Protection</div>
-        <a href="../services/ceramic-coating.html" class="nav-mobile-sub-link">Ceramic Coating &amp; PPF</a>
-        <a href="../services/undercoating.html" class="nav-mobile-sub-link">Undercoating &amp; Rust</a>
-        <a href="../services/window-tinting.html" class="nav-mobile-sub-link">Window Tinting</a>
-        <a href="../services/mobile-detailing.html" class="nav-mobile-sub-link">Mobile Detailing</a>
-        <div class="nav-mobile-group-label">Accessories &amp; Builds</div>
-        <a href="../services/hitches.html" class="nav-mobile-sub-link">Hitches &amp; Towing</a>
-        <a href="../services/toolboxes.html" class="nav-mobile-sub-link">Toolboxes &amp; Storage</a>
-        <a href="../services/suspension.html" class="nav-mobile-sub-link">Suspension, Lifts &amp; Wheels</a>
-        <a href="../services/camper-shells.html" class="nav-mobile-sub-link">Camper Shells &amp; Caps</a>
-        <a href="../services/exterior.html" class="nav-mobile-sub-link">Exterior Accessories</a>
-        <a href="../services/lighting.html" class="nav-mobile-sub-link">LED Lighting</a>
-        <a href="../services/commercial-wraps.html" class="nav-mobile-sub-link">Commercial Wraps</a>
-        <a href="../services/index.html" class="nav-mobile-sub-link" style="color:rgba(255,255,255,0.65);margin-top:4px;">View All Services &rarr;</a>
-      </div>
-    </div>
-
-    <div class="nav-mobile-section">
-      <button class="nav-mobile-section-trigger" aria-expanded="false" data-target="mob-fleet" aria-controls="mob-fleet">
-        Fleet &amp; Business
-        <svg class="nav-mobile-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
-      </button>
-      <div class="nav-mobile-section-body" id="mob-fleet">
-        <div class="nav-mobile-group-label nav-mobile-group-label--blue">Fleet &amp; Van Builds</div>
-        <a href="../fleet.html#commercial" class="nav-mobile-sub-link">Commercial Fleet Solutions</a>
-        <a href="../fleet.html#commercial" class="nav-mobile-sub-link">Service Van Upfitting</a>
-        <a href="../fleet.html#commercial" class="nav-mobile-sub-link">Ladder Racks &amp; Cargo</a>
-        <a href="../fleet.html#fleet" class="nav-mobile-sub-link">DOT &amp; Safety Compliance</a>
-        <a href="../fleet.html#fleet" class="nav-mobile-sub-link">First Responder / EMS</a>
-        <div class="nav-mobile-group-label nav-mobile-group-label--orange">Fleet Protection</div>
-        <a href="../services/bedliner.html" class="nav-mobile-sub-link">Fleet Bedliners</a>
-        <a href="../services/undercoating.html" class="nav-mobile-sub-link">Fleet Undercoating</a>
-        <a href="../services/window-tinting.html" class="nav-mobile-sub-link">Fleet Window Tinting</a>
-        <a href="../services/industrial-coatings.html" class="nav-mobile-sub-link">Industrial &amp; Protective Coatings <span class="nav-mobile-sub-badge">Mobile</span></a>
-        <a href="../services/stealth-hitches.html" class="nav-mobile-sub-link">Stealth Hitch — Luxury &amp; EV</a>
-        <a href="../fleet.html" class="nav-mobile-sub-link" style="color:rgba(255,255,255,0.65);margin-top:4px;">Open Fleet Account &rarr;</a>
-      </div>
-    </div>
-
-    <a href="../services/industrial-coatings.html" class="nav-mobile-direct">Industrial</a>
-
-    <div class="nav-mobile-section">
-      <button class="nav-mobile-section-trigger" aria-expanded="false" data-target="mob-dealer" aria-controls="mob-dealer">
-        Dealer &amp; Gov
-        <svg class="nav-mobile-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
-      </button>
-      <div class="nav-mobile-section-body" id="mob-dealer">
-        <div class="nav-mobile-group-label nav-mobile-group-label--blue">Dealerships</div>
-        <a href="../dealer-government.html#dealer" class="nav-mobile-sub-link">Pre-Delivery Upfitting</a>
-        <a href="../dealer-government.html#dealer" class="nav-mobile-sub-link">Dealer Ceramic &amp; PPF</a>
-        <a href="../dealer-government.html#dealer" class="nav-mobile-sub-link">Dealer Account Setup</a>
-        <div class="nav-mobile-group-label">Government &amp; Municipal</div>
-        <a href="../dealer-government.html#government" class="nav-mobile-sub-link">Government Fleet Solutions</a>
-        <a href="../dealer-government.html#government" class="nav-mobile-sub-link">DOT &amp; EMS Upfitting</a>
-        <a href="../dealer-government.html#government" class="nav-mobile-sub-link">Protective Coatings / GSA</a>
-      </div>
-    </div>
-
-    <a href="../gallery.html" class="nav-mobile-direct" style="color:rgba(255,255,255,0.85)!important;font-size:1.4rem!important;">Gallery</a>
-    <a href="../contact.html" class="nav-mobile-direct" style="color:rgba(255,255,255,0.85)!important;font-size:1.4rem!important;">Contact</a>
-
-  </nav>
-  <div class="nav-mobile-actions">
-    <a href="../quote.html" class="btn btn-primary">Get a Quote</a>
-          <p class="cta-review-line" style="margin-top:.65rem;font-size:.9rem;opacity:.85;" data-review-text="Rated {rating}★ on Google">See our Google reviews</p>
-    <a href="https://upfit-portal-58190af9.base44.app/PortalChoice" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Portal Login</a>
-  </div>
-</div>
-
-<!-- ═══════════════════════════════════════════════════════
-     PAGE HERO
-═══════════════════════════════════════════════════════ -->
-<main id="main">
-<section class="page-hero" aria-labelledby="svc-hero-heading">
-  <div class="svc-hero-bg"></div>
-  <div class="page-hero-overlay"></div>
-  <div class="container page-hero-content">
-
-    <!-- Breadcrumb -->
-    <nav class="breadcrumb" aria-label="Breadcrumb">
-      <a href="../index.html">Home</a>
-      <span class="breadcrumb-sep" aria-hidden="true">/</span>
-      <span aria-current="page">Services</span>
+    <nav class="shop-links" id="shop-links" aria-label="Main navigation">
+      <details class="shop-drop">
+        <summary>Services</summary>
+        <div class="shop-pop shop-catalog">
+          <div><strong>Truck accessories</strong>
+            <a href="/services/bedliner.html">Spray-on bedliners</a>
+            <a href="/services/tonneau.html">Tonneau covers</a>
+            <a href="/services/running-boards.html">Running boards</a>
+            <a href="/services/toolboxes.html">Toolboxes &amp; storage</a>
+            <a href="/services/camper-shells.html">Camper shells &amp; caps</a>
+            <a href="/services/exterior.html">Exterior accessories</a>
+          </div>
+          <div><strong>Protection &amp; finishes</strong>
+            <a href="/services/undercoating.html">Undercoating &amp; rust</a>
+            <a href="/services/ceramic-coating.html">Ceramic coating &amp; PPF</a>
+            <a href="/services/window-tinting.html">Window tinting</a>
+            <a href="/services/mobile-detailing.html">Mobile detailing</a>
+            <a href="/services/commercial-wraps.html">Commercial wraps</a>
+          </div>
+          <div><strong>Towing &amp; upgrades</strong>
+            <a href="/services/hitches.html">Hitches &amp; towing</a>
+            <a href="/services/stealth-hitches.html">Stealth hitches</a>
+            <a href="/services/suspension.html">Suspension, lifts &amp; wheels</a>
+            <a href="/services/lighting.html">LED lighting</a>
+            <a href="/fleet.html#shelving-heading">Van upfitting</a>
+          </div>
+          <div class="shop-more">
+            <a href="/services/">View all services</a>
+            <a href="/#find-your-fit">Find your fit</a>
+            <a href="/rebates.html">Rebates &amp; offers</a>
+          </div>
+        </div>
+      </details>
+      <details class="shop-drop">
+        <summary>Fleet &amp; Commercial</summary>
+        <div class="shop-pop shop-commercial">
+          <a href="/fleet.html">Fleet upfitting</a>
+          <a href="/fleet.html#shelving-heading">Van shelving &amp; partitions</a>
+          <a href="/fleet.html#ladder-racks-heading">Ladder racks</a>
+          <a href="/dealer-government.html">Dealer &amp; government</a>
+          <a href="/services/industrial-coatings.html">Industrial coatings</a>
+          <a href="/quote.html?audience=fleet">Request a fleet quote</a>
+          <a href="https://upfit-portal-58190af9.base44.app/PortalChoice" rel="noopener" target="_blank">Portal login</a>
+        </div>
+      </details>
+      <a href="/gallery.html">Gallery</a>
+      <a href="/contact.html">Contact</a>
+      <a class="shop-mobile-only" href="tel:+13013041419">Call (301) 304-1419</a>
+      <a class="shop-mobile-only" href="https://upfit-portal-58190af9.base44.app/PortalChoice" rel="noopener" target="_blank">Portal login</a>
     </nav>
-
-    <div class="section-label" style="color:rgba(255,255,255,0.65);">Retail Services</div>
-    <h1 id="svc-hero-heading">Every Service Your Vehicle Needs.</h1>
-    <p class="page-hero-sub">A full range of installed solutions, all done in-house. Most complete within the week. Authorized installers for premium brands.</p>
-  </div>
-</section>
-
-<!-- ═══════════════════════════════════════════════════════
-     SERVICES GRID
-═══════════════════════════════════════════════════════ -->
-<section class="section section--surface" aria-labelledby="services-grid-heading">
-  <div class="container">
-    <div class="reveal" style="text-align:center; margin-bottom: var(--space-4);">
-      <div class="section-label" style="justify-content:center;">All Services</div>
-      <h2 id="services-grid-heading">CHOOSE YOUR SERVICE.</h2>
-      <p style="max-width: 500px; margin: var(--space-3) auto 0;">Every service is quoted transparently. No surprise charges. Call us or get an instant online quote.</p>
-    </div>
-
-    <div class="svc-filter-tabs" role="tablist" aria-label="Filter services by category">
-      <button class="svc-filter-btn active" data-filter="all" role="tab" aria-selected="true">All Services</button>
-      <button class="svc-filter-btn" data-filter="bundle" role="tab" aria-selected="false">★ Bundle Deals</button>
-      <button class="svc-filter-btn" data-filter="fleet" role="tab" aria-selected="false">Fleet &amp; Commercial</button>
-      <button class="svc-filter-btn" data-filter="protection" role="tab" aria-selected="false">Protection &amp; Coatings</button>
-      <button class="svc-filter-btn" data-filter="accessories" role="tab" aria-selected="false">Truck Accessories</button>
-    </div>
-
-    <div class="services-hub-grid" id="services-hub-grid">
-
-      <!-- Bedliners — Most Popular -->
-      <a href="./bedliner.html" class="service-hub-card" data-category="all bundle protection fleet" aria-label="Spray-On Bedliners — Learn More">
-        <div class="service-hub-card-bg svc-bg-bedliner"><img class="card-media" src="../assets/img/services/bedliner-card.webp" alt="Matte black pickup truck bed coated in textured black spray-on bedliner" width="800" height="533" loading="lazy" decoding="async"></div>
-        <div class="service-hub-card-overlay"></div>
-        <div class="service-hub-card-body">
-          <div class="service-hub-card-eyebrow">★ Most Popular · Authorized Patriot Liner</div>
-          <div class="service-hub-card-title">Spray-On Bedliners</div>
-          <p class="service-hub-card-desc">Durable, textured spray liner permanently bonded to your truck bed. Lifetime warranty. Available in any color. UV+ upgrade available.</p>
-          <div class="service-hub-card-price">Quoted Per Truck Bed</div>
-          <span class="service-hub-card-link">Learn More <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-        </div>
+    <div class="shop-actions">
+      <a class="shop-call" href="tel:+13013041419" aria-label="Call (301) 304-1419">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M8.4 3.1 10 7c.3.7.1 1.4-.5 1.9L7.8 10.4c1.4 2.6 3.3 4.5 5.9 5.9l1.5-1.8c.4-.5 1.2-.7 1.9-.4l3.8 1.6c.9.4 1.2 1.2 1 2.1l-.5 2.6c-.2 1-1.1 1.7-2.2 1.6C10.1 21.1 2.9 14 2 4.8c-.1-1.1.6-2 1.6-2.2l2.6-.5c.9-.2 1.8.2 2.2 1Z"/></svg>
+        (301) 304-1419
       </a>
-
-      <!-- Tonneau Covers — Bundle -->
-      <a href="./tonneau.html" class="service-hub-card" data-category="all bundle accessories" aria-label="Tonneau Covers — Learn More">
-        <div class="service-hub-card-bg svc-bg-tonneau"><img class="card-media" src="../assets/img/services/tonneau-card.webp" alt="Dark pickup truck with a low-profile hard folding tonneau cover in a dim shop" width="800" height="533" loading="lazy" decoding="async"></div>
-        <div class="service-hub-card-overlay"></div>
-        <div class="service-hub-card-body">
-          <div class="service-hub-card-eyebrow">★ Bundle With Bedliner · Retrax · BAKFlip</div>
-          <div class="service-hub-card-title">Tonneau Covers</div>
-          <p class="service-hub-card-desc">Soft fold, hard fold, retractable, and roll-up covers. Retrax Pro, BAKFlip MX4, TruXedo, and more. Installed from in-stock inventory where available.</p>
-          <div class="service-hub-card-price">Quoted By Bed Size &amp; Cover</div>
-          <span class="service-hub-card-link">Learn More <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-        </div>
-      </a>
-
-      <!-- Running Boards — Bundle -->
-      <a href="./running-boards.html" class="service-hub-card" data-category="all bundle accessories" aria-label="Running Boards & Steps — Learn More">
-        <div class="service-hub-card-bg svc-bg-boards"><img class="card-media" src="../assets/img/services/running-boards-card.webp" alt="Black running board step mounted below the doors of a dark pickup truck" width="800" height="533" loading="lazy" decoding="async"></div>
-        <div class="service-hub-card-overlay"></div>
-        <div class="service-hub-card-body">
-          <div class="service-hub-card-eyebrow">★ Bundle With Bedliner · AMP PowerStep</div>
-          <div class="service-hub-card-title">Running Boards &amp; Steps</div>
-          <p class="service-hub-card-desc">Steel, aluminum, and AMP Research electric running boards for trucks and SUVs. Powered steps deploy automatically on door open.</p>
-          <div class="service-hub-card-price">Quoted By Vehicle Fitment</div>
-          <span class="service-hub-card-link">Learn More <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-        </div>
-      </a>
-
-      <!-- Industrial Coatings — Fleet + Prestige -->
-      <a href="./industrial-coatings.html" class="service-hub-card" data-category="all fleet protection" aria-label="Industrial Coatings — Learn More" style="border: 1px solid rgba(0,102,252,0.2);">
-        <div class="service-hub-card-bg" style="background: linear-gradient(160deg, #1c1a0e 0%, #111827 100%);"><img class="card-media" src="../assets/img/services/industrial-coatings-card.webp" alt="Industrial equipment coated with a dark protective coating in a facility" width="800" height="533" loading="lazy" decoding="async"></div>
-        <div class="service-hub-card-overlay"></div>
-        <div class="service-hub-card-body">
-          <div class="service-hub-card-eyebrow" style="color: var(--color-brand-on-dark);">Commercial &amp; Industrial · Mobile Application</div>
-          <div class="service-hub-card-title">Industrial &amp; Protective Coatings</div>
-          <p class="service-hub-card-desc">Blast mitigation, corrosion protection, anti-skid, and structural coatings for facilities, equipment, fleets, and critical infrastructure. We come to you.</p>
-          <div class="service-hub-card-price" style="color: var(--color-brand-on-dark);">Project-Based Pricing</div>
-          <span class="service-hub-card-link">Learn More <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-        </div>
-      </a>
-
-      <!-- Commercial Wraps — Fleet -->
-      <a href="./commercial-wraps.html" class="service-hub-card" data-category="all fleet" aria-label="Commercial Vehicle Wraps — Learn More">
-        <div class="service-hub-card-bg" style="background: linear-gradient(160deg, #1a2742 0%, #111827 100%);"><img class="card-media" src="../assets/img/services/commercial-wraps-card.webp" alt="Commercial cargo van with a fleet vinyl wrap in a studio" width="800" height="533" loading="lazy" decoding="async"></div>
-        <div class="service-hub-card-overlay"></div>
-        <div class="service-hub-card-body">
-          <div class="service-hub-card-eyebrow">Fleet Branding · 3M &amp; Avery Dennison</div>
-          <div class="service-hub-card-title">Commercial Vehicle Wraps</div>
-          <p class="service-hub-card-desc">Full and partial commercial vinyl wraps, lettering, logos, and fleet identity packages. Volume pricing for 3+ vehicles.</p>
-          <div class="service-hub-card-price">Quoted Per Wrap Design</div>
-          <span class="service-hub-card-link">Learn More <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-        </div>
-      </a>
-
-      <!-- Ceramic Coating -->
-      <a href="./ceramic-coating.html" class="service-hub-card" data-category="all protection" aria-label="Ceramic Coating & PPF — Learn More">
-        <div class="service-hub-card-bg svc-bg-ceramic"><img class="card-media" src="../assets/img/services/ceramic-coating-card.webp" alt="Glossy black SUV with a fresh ceramic coating under shop lights" width="800" height="533" loading="lazy" decoding="async"></div>
-        <div class="service-hub-card-overlay"></div>
-        <div class="service-hub-card-body">
-          <div class="service-hub-card-eyebrow">IGL &amp; System X Certified</div>
-          <div class="service-hub-card-title">Ceramic Coating &amp; PPF</div>
-          <p class="service-hub-card-desc">Professional-grade nano-ceramic protection and paint protection film. Locks in gloss, repels water, resists UV and chemical damage.</p>
-          <div class="service-hub-card-price">Quoted After Paint Inspection</div>
-          <span class="service-hub-card-link">Learn More <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-        </div>
-      </a>
-
-      <!-- Undercoating -->
-      <a href="./undercoating.html" class="service-hub-card" data-category="all protection fleet" aria-label="Undercoating & Rust Protection — Learn More">
-        <div class="service-hub-card-bg svc-bg-under"><img class="card-media" src="../assets/img/services/undercoating-card.webp" alt="Pickup truck on a lift with its frame protected by black undercoating" width="800" height="533" loading="lazy" decoding="async"></div>
-        <div class="service-hub-card-overlay"></div>
-        <div class="service-hub-card-body">
-          <div class="service-hub-card-eyebrow">Rust-Proofing Specialists · Fleet Pricing</div>
-          <div class="service-hub-card-title">Undercoating &amp; Rust Protection</div>
-          <p class="service-hub-card-desc">Full undercarriage coating to prevent rust, reduce road noise, and extend vehicle life. Especially vital in DMV winters. Fleet pricing available.</p>
-          <div class="service-hub-card-price">Quoted Per Vehicle</div>
-          <span class="service-hub-card-link">Learn More <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-        </div>
-      </a>
-
-      <!-- Window Tinting -->
-      <a href="./window-tinting.html" class="service-hub-card" data-category="all protection fleet" aria-label="Window Tinting — Learn More">
-        <div class="service-hub-card-bg" style="background: linear-gradient(160deg, #131d2e 0%, #0d1520 100%);"><img class="card-media" src="../assets/img/services/window-tinting-card.webp" alt="Dark SUV with deep ceramic window tint" width="800" height="533" loading="lazy" decoding="async"></div>
-        <div class="service-hub-card-overlay"></div>
-        <div class="service-hub-card-body">
-          <div class="service-hub-card-eyebrow">Carbon &amp; Ceramic · MD Legal · Fleet Pricing</div>
-          <div class="service-hub-card-title">Window Tinting</div>
-          <p class="service-hub-card-desc">Carbon and ceramic window tint for heat rejection, UV protection, and privacy. Maryland legal tints. Fleet pricing available for 3+ vehicles.</p>
-          <div class="service-hub-card-price">Quoted By Window Count</div>
-          <span class="service-hub-card-link">Learn More <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-        </div>
-      </a>
-
-      <!-- Mobile Detailing -->
-      <a href="./mobile-detailing.html" class="service-hub-card" data-category="all protection" aria-label="Mobile Detailing — Learn More">
-        <div class="service-hub-card-bg" style="background: linear-gradient(160deg, #1a2035 0%, #111827 100%);"><img class="card-media" src="../assets/img/services/mobile-detailing-card.webp" alt="Technician polishing a dark SUV during a mobile detail" width="800" height="533" loading="lazy" decoding="async"></div>
-        <div class="service-hub-card-overlay"></div>
-        <div class="service-hub-card-body">
-          <div class="service-hub-card-eyebrow">Mobile · Fleet &amp; Gov Pricing Available</div>
-          <div class="service-hub-card-title">Mobile Detailing</div>
-          <p class="service-hub-card-desc">Interior and exterior detailing packages at your location. Interior Basic, Interior Complete, Exterior, and add-ons including ceramic coating application.</p>
-          <div class="service-hub-card-price">Quoted By Package</div>
-          <span class="service-hub-card-link">Learn More <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-        </div>
-      </a>
-
-      <!-- Hitches -->
-      <a href="./hitches.html" class="service-hub-card" data-category="all accessories fleet" aria-label="Hitches & Towing — Learn More">
-        <div class="service-hub-card-bg svc-bg-hitch"><img class="card-media" src="../assets/img/services/hitches-card.webp" alt="Rear of a dark heavy-duty pickup truck with a receiver hitch" width="800" height="533" loading="lazy" decoding="async"></div>
-        <div class="service-hub-card-overlay"></div>
-        <div class="service-hub-card-body">
-          <div class="service-hub-card-eyebrow">All Classes &amp; Configurations</div>
-          <div class="service-hub-card-title">Hitches &amp; Towing</div>
-          <p class="service-hub-card-desc">Receiver hitches, fifth-wheel preps, gooseneck conversions, brake controllers, and wiring for trucks, SUVs, and vans.</p>
-          <div class="service-hub-card-price">Quoted By Hitch Class</div>
-          <span class="service-hub-card-link">Learn More <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-        </div>
-      </a>
-
-      <!-- Toolboxes -->
-      <a href="./toolboxes.html" class="service-hub-card" data-category="all accessories fleet" aria-label="Toolboxes & Bed Storage — Learn More">
-        <div class="service-hub-card-bg" style="background: linear-gradient(160deg, #1c2535 0%, #111827 100%);"><img class="card-media" src="../assets/img/services/toolboxes-card.webp" alt="Pickup truck bed with an open drawer storage system and toolbox" width="800" height="533" loading="lazy" decoding="async"></div>
-        <div class="service-hub-card-overlay"></div>
-        <div class="service-hub-card-body">
-          <div class="service-hub-card-eyebrow">CamLocker · Dee Zee · DECKED · UWS</div>
-          <div class="service-hub-card-title">Toolboxes &amp; Bed Storage</div>
-          <p class="service-hub-card-desc">Crossover boxes, saddle boxes, DECKED drawer systems, and bed-mount storage. Fleet and contractor pricing available.</p>
-          <div class="service-hub-card-price">Quoted By Box &amp; Mount</div>
-          <span class="service-hub-card-link">Learn More <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-        </div>
-      </a>
-
-      <!-- LED Lighting -->
-      <a href="./lighting.html" class="service-hub-card" data-category="all accessories fleet" aria-label="LED Lighting — Learn More">
-        <div class="service-hub-card-bg" style="background: linear-gradient(160deg, #0f1d2e 0%, #111827 100%);"><img class="card-media" src="../assets/img/services/lighting-card.webp" alt="Upfitted work van with LED lighting glowing at dusk" width="800" height="533" loading="lazy" decoding="async"></div>
-        <div class="service-hub-card-overlay"></div>
-        <div class="service-hub-card-body">
-          <div class="service-hub-card-eyebrow">RIGID Industries · Fleet Work Lights</div>
-          <div class="service-hub-card-title">LED Lighting</div>
-          <p class="service-hub-card-desc">Scene lights, cargo lights, work lighting, and light bars for trucks, vans, and service vehicles. Clean wired installations, fleet pricing available.</p>
-          <div class="service-hub-card-price">Quoted Per Install</div>
-          <span class="service-hub-card-link">Learn More <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-        </div>
-      </a>
-
-      <!-- Suspension -->
-      <a href="./suspension.html" class="service-hub-card" data-category="all accessories" aria-label="Suspension & Lift Kits — Learn More">
-        <div class="service-hub-card-bg svc-bg-under"><img class="card-media" src="../assets/img/services/suspension-card.webp" alt="Lifted dark pickup truck on off-road wheels and tires" width="800" height="533" loading="lazy" decoding="async"></div>
-        <div class="service-hub-card-overlay"></div>
-        <div class="service-hub-card-body">
-          <div class="service-hub-card-eyebrow">Leveling Kits · Lift Kits · Wheels &amp; Tires</div>
-          <div class="service-hub-card-title">Suspension, Lifts &amp; Wheels</div>
-          <p class="service-hub-card-desc">Leveling kits, lift kits, wheels, and tires for trucks and SUVs. From subtle stance corrections to full builds.</p>
-          <div class="service-hub-card-price">Quoted Per Build</div>
-          <span class="service-hub-card-link">Learn More <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-        </div>
-      </a>
-
-      <!-- Camper Shells -->
-      <a href="./camper-shells.html" class="service-hub-card" data-category="all accessories" aria-label="Camper Shells & Caps — Learn More">
-        <div class="service-hub-card-bg svc-bg-bedliner"><img class="card-media" src="../assets/img/services/camper-shells-card.webp" alt="Dark pickup truck fitted with a color-matched camper shell" width="800" height="533" loading="lazy" decoding="async"></div>
-        <div class="service-hub-card-overlay"></div>
-        <div class="service-hub-card-body">
-          <div class="service-hub-card-eyebrow">Ranch Fiberglass · 7 Models</div>
-          <div class="service-hub-card-title">Camper Shells &amp; Caps</div>
-          <p class="service-hub-card-desc">Ranch fiberglass shells in 7 models. Color-matched, lockable, and available with windows, roof racks, and cargo solutions.</p>
-          <div class="service-hub-card-price">Quoted By Shell Model</div>
-          <span class="service-hub-card-link">Learn More <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-        </div>
-      </a>
-
-      <!-- Exterior Accessories -->
-      <a href="./exterior.html" class="service-hub-card" data-category="all accessories" aria-label="Exterior Accessories — Learn More">
-        <div class="service-hub-card-bg" style="background: linear-gradient(160deg, #1e2c45 0%, #111827 100%);"><img class="card-media" src="../assets/img/services/exterior-card.webp" alt="Dark pickup truck with grille guard and exterior accessories" width="800" height="533" loading="lazy" decoding="async"></div>
-        <div class="service-hub-card-overlay"></div>
-        <div class="service-hub-card-body">
-          <div class="service-hub-card-eyebrow">Grille Guards · Fender Flares · More</div>
-          <div class="service-hub-card-title">Exterior Accessories</div>
-          <p class="service-hub-card-desc">Grille guards, nerf bars, fender flares, mud flaps, hood shields, and exterior customization for trucks and SUVs.</p>
-          <div class="service-hub-card-price">Quoted Per Accessory</div>
-          <span class="service-hub-card-link">Learn More <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-        </div>
-      </a>
-
-    </div><!-- /#services-hub-grid -->
-  </div>
-</section>
-
-<section class="cta-banner">
-  <div class="container">
-    <div class="cta-banner-content reveal">
-      <h2>Not sure which service you need?</h2>
-      <p>Tell us about your vehicle and how you use it. We&rsquo;ll recommend the right package and send installed pricing.</p>
-      <div class="cta-banner-actions">
-        <a href="../quote.html" class="btn btn-primary btn-lg">Get a Quote</a>
-        <a href="tel:+13013041419" class="btn btn-outline btn-lg">Call (301) 304-1419</a>
-      </div>
+      <a href="/quote.html" class="shop-button">Get a quote</a>
     </div>
   </div>
-</section>
-
-</main>
-
-<footer class="footer" role="contentinfo">
-  <div class="container">
-    <div class="footer-grid">
-      <div>
-        <a href="../index.html" class="footer-brand-logo">
-          <div class="nav-logo-mark"><svg width="20" height="20" viewBox="0 0 36 36" fill="none" aria-hidden="true"><path d="M18 3L4 10v8c0 8.3 5.9 16.1 14 18 8.1-1.9 14-9.7 14-18v-8L18 3z" fill="#fff"/></svg></div>
-          <div class="footer-brand-name">Capital<span>Upfitters</span></div>
-        </a>
-        <p class="footer-tagline">Family-owned vehicle upfitting shop in Rockville, MD. Authorized Patriot Liner dealer. Serving the DMV since 2015.</p>
-        <div class="footer-contact">
-          <a href="tel:+13013041419" class="footer-contact-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13.1a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2.24H6.6a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.16 6.16l.98-.98a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>(301) 304-1419</a>
-          <div class="footer-contact-item"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>12019 Nebel St, Rockville MD 20852</div>
-        </div>
+</header>
+<main id="main" class="shop-width shop-list">
+    <h1>Explore services</h1>
+    <p>Choose a service to see installation options for your vehicle.</p>
+    <div class="shop-filters" role="group" aria-label="Filter services">
+      <button type="button" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" data-filter="bundle" aria-pressed="false">Bedliner bundles</button>
+      <button type="button" data-filter="protection" aria-pressed="false">Protection</button>
+      <button type="button" data-filter="accessories" aria-pressed="false">Accessories</button>
+      <button type="button" data-filter="fleet" aria-pressed="false">Fleet &amp; commercial</button>
+    </div>
+    <span class="shop-sr" id="shop-count" aria-live="polite"></span>
+    <div class="shop-tiles">
+      <a class="shop-tile" data-category="bundle protection fleet" href="/services/bedliner.html"><img src="/assets/showroom/bedliner.webp" alt="" loading="eager" width="718" height="537"><span>Spray-on bedliners</span></a>
+      <a class="shop-tile" data-category="bundle accessories" href="/services/tonneau.html"><img src="/assets/showroom/tonneau.webp" alt="" loading="eager" width="718" height="537"><span>Tonneau covers</span></a>
+      <a class="shop-tile" data-category="accessories fleet" href="/services/hitches.html"><img src="/assets/showroom/hitch.webp" alt="" loading="eager" width="718" height="537"><span>Hitches &amp; towing</span></a>
+      <a class="shop-tile" data-category="fleet" href="/fleet.html#shelving-heading"><img src="/assets/showroom/van.webp" alt="" loading="eager" width="718" height="537"><span>Van upfitting</span></a>
+      <a class="shop-tile" data-category="bundle accessories" href="/services/running-boards.html"><img src="/assets/img/services/running-boards-card.webp" alt="" loading="lazy" width="718" height="537"><span>Running boards &amp; steps</span></a>
+      <a class="shop-tile" data-category="protection fleet" href="/services/undercoating.html"><img src="/assets/img/services/undercoating-card.webp" alt="" loading="lazy" width="718" height="537"><span>Undercoating &amp; rust protection</span></a>
+      <a class="shop-tile" data-category="protection" href="/services/ceramic-coating.html"><img src="/assets/img/services/ceramic-coating-card.webp" alt="" loading="lazy" width="718" height="537"><span>Ceramic coating &amp; PPF</span></a>
+      <a class="shop-tile" data-category="protection fleet" href="/services/window-tinting.html"><img src="/assets/img/services/window-tinting-card.webp" alt="" loading="lazy" width="718" height="537"><span>Window tinting</span></a>
+      <a class="shop-tile" data-category="accessories fleet" href="/services/toolboxes.html"><img src="/assets/img/services/toolboxes-card.webp" alt="" loading="lazy" width="718" height="537"><span>Toolboxes &amp; storage</span></a>
+      <a class="shop-tile" data-category="accessories" href="/services/suspension.html"><img src="/assets/img/services/suspension-card.webp" alt="" loading="lazy" width="718" height="537"><span>Suspension &amp; lifts</span></a>
+      <a class="shop-tile" data-category="accessories fleet" href="/services/lighting.html"><img src="/assets/img/services/lighting-card.webp" alt="" loading="lazy" width="718" height="537"><span>LED lighting</span></a>
+      <a class="shop-tile" data-category="accessories" href="/services/camper-shells.html"><img src="/assets/img/services/camper-shells-card.webp" alt="" loading="lazy" width="718" height="537"><span>Camper shells &amp; caps</span></a>
+      <a class="shop-tile" data-category="fleet" href="/services/commercial-wraps.html"><img src="/assets/img/services/commercial-wraps-card.webp" alt="" loading="lazy" width="718" height="537"><span>Commercial wraps</span></a>
+      <a class="shop-tile" data-category="fleet protection" href="/services/industrial-coatings.html"><img src="/assets/img/services/industrial-coatings-card.webp" alt="" loading="lazy" width="718" height="537"><span>Industrial coatings</span></a>
+      <a class="shop-tile" data-category="accessories" href="/services/exterior.html"><img src="/assets/img/services/exterior-card.webp" alt="" loading="lazy" width="718" height="537"><span>Exterior accessories</span></a>
+      <a class="shop-tile" data-category="protection" href="/services/mobile-detailing.html"><img src="/assets/img/services/mobile-detailing-card.webp" alt="" loading="lazy" width="718" height="537"><span>Mobile detailing</span></a>
+      <a class="shop-tile" data-category="accessories" href="/services/stealth-hitches.html"><img src="/media/next/hitches-v1.webp" alt="" loading="lazy" width="718" height="537"><span>Stealth hitches</span></a>
+    </div>
+    
+  </main>
+<footer class="shop-footer">
+  <div class="shop-width">
+    <div class="shop-foot-grid">
+      <div><h2>Visit our<br>Rockville shop</h2><a class="shop-button" href="/quote.html">Get a quote</a></div>
+      <address>
+        <strong>Hours</strong><span>Mon–Fri, 9:30 AM to 4:30 PM</span>
+        <strong>Phone</strong><a href="tel:+13013041419">(301) 304-1419</a>
+        <strong>Address</strong><a href="https://www.google.com/maps/dir/?api=1&amp;destination=12019+Nebel+St+Rockville+MD+20852" target="_blank" rel="noopener">12019 Nebel St, Rockville, MD 20852</a>
+      </address>
+      <div><strong>Services</strong>
+        <a href="/services/bedliner.html">Spray-on bedliners</a><a href="/services/tonneau.html">Tonneau covers</a>
+        <a href="/services/hitches.html">Hitches &amp; towing</a><a href="/fleet.html#shelving-heading">Van upfitting</a>
+        <a href="/services/">All services</a><a href="/rebates.html">Rebates &amp; offers</a>
       </div>
-      <div>
-        <div class="footer-col-title">Services</div>
-        <ul class="footer-links">
-          <li><a href="./bedliner.html">Spray-On Bedliners</a></li>
-          <li><a href="./hitches.html">Hitches & Towing</a></li>
-          <li><a href="./ceramic-coating.html">Ceramic Coating</a></li>
-          <li><a href="./undercoating.html">Undercoating</a></li>
-          <li><a href="./tonneau.html">Tonneau Covers</a></li>
-          <li><a href="./running-boards.html">Running Boards</a></li>
-        </ul>
-      </div>
-      <div>
-        <div class="footer-col-title">Business</div>
-        <ul class="footer-links">
-          <li><a href="../fleet.html">Fleet Upfitting</a></li>
-          <li><a href="../dealer-government.html">Dealer Program</a></li>
-          <li><a href="../gallery.html">Gallery</a></li>
-          <li><a href="../quote.html">Get a Quote</a></li>
-        </ul>
-      </div>
-      <div>
-        <div class="footer-col-title">Locations</div>
-        <ul class="footer-links">
-          <li><a href="../locations/rockville-md.html">Rockville, MD</a></li>
-          <li><a href="../locations/bethesda-md.html">Bethesda, MD</a></li>
-          <li><a href="../locations/silver-spring-md.html">Silver Spring, MD</a></li>
-          <li><a href="../locations/gaithersburg-md.html">Gaithersburg, MD</a></li>
-        </ul>
+      <div><strong>Company</strong>
+        <a href="/fleet.html">Fleet &amp; commercial</a><a href="/dealer-government.html">Dealer &amp; government</a>
+        <a href="https://upfit-portal-58190af9.base44.app/PortalChoice" target="_blank" rel="noopener">Portal login</a>
+        <a href="/gallery.html">Gallery</a><a href="/faq.html">FAQs</a><a href="/contact.html">Contact</a>
       </div>
     </div>
-    <div class="footer-bottom">
-      <p class="footer-copyright">&copy; 2026 Capital Auto Upfitters & Protective Coatings. All rights reserved.</p>
-      <nav class="footer-legal"><a href="/privacy.html">Privacy Policy</a><a href="/terms.html">Terms</a></nav>
-      <p class="footer-pplx"><a href="https://IVANKODevelopment.com" target="_blank" rel="noopener noreferrer">Built by IVANKODev</a></p>
+    <div class="shop-near"><span>Serving the DC metro area since 2015</span>
+      <a href="/locations/rockville-md.html">Rockville</a><a href="/locations/bethesda-md.html">Bethesda</a>
+      <a href="/locations/silver-spring-md.html">Silver Spring</a><a href="/locations/gaithersburg-md.html">Gaithersburg</a>
+    </div>
+    <div class="shop-near shop-social">
+      <a href="mailto:CapitalUpfitters@gmail.com">CapitalUpfitters@gmail.com</a>
+      <a href="https://www.instagram.com/capitalupfitters">Instagram</a><a href="https://www.facebook.com/CapitalUpfitters">Facebook</a>
+      <a href="https://youtube.com/@capitalupfitters">YouTube</a><a href="/blog/">Guides</a>
+    </div>
+    <div class="shop-fine"><span>© 2026 Capital Auto Upfitters &amp; Protective Coatings</span>
+      <a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="https://IVANKODevelopment.com" rel="noopener">Built by IVANKODev</a>
     </div>
   </div>
 </footer>
-
-<!-- STICKY MOBILE CTA -->
-<script>
-(function(){const btn=document.getElementById('hamburger'),mob=document.getElementById('nav-mobile'),cls=document.getElementById('nav-close');if(btn&&mob){btn.addEventListener('click',()=>{mob.classList.add('open');btn.setAttribute('aria-expanded','true');document.body.style.overflow='hidden'});if(cls)cls.addEventListener('click',()=>{mob.classList.remove('open');btn.setAttribute('aria-expanded','false');document.body.style.overflow=''})}})();
-(function(){const els=document.querySelectorAll('.reveal');if(!els.length)return;const io=new IntersectionObserver((e)=>{e.forEach(el=>{if(el.isIntersecting){el.target.classList.add('visible');io.unobserve(el.target)}})},{threshold:0.1,rootMargin:'0px 0px -40px 0px'});els.forEach(el=>io.observe(el))})();
-// FAQ accordion
-document.querySelectorAll('.faq-btn').forEach(btn=>{
-  btn.addEventListener('click',()=>{
-    const expanded=btn.getAttribute('aria-expanded')==='true';
-    document.querySelectorAll('.faq-btn').forEach(b=>{b.setAttribute('aria-expanded','false');document.getElementById(b.getAttribute('aria-controls')).classList.remove('open')});
-    if(!expanded){btn.setAttribute('aria-expanded','true');document.getElementById(btn.getAttribute('aria-controls')).classList.add('open');}
-  });
-});
-</script>
-
-<script>
-/* CMS hydration — bedliner */
-(function () {
-  'use strict';
-  var CMS_BASE = 'https://capital-upfitters-6iq57bc73-ivan-s-projects-fc67197c.vercel.app';
-  // CMS_DISABLED: stale preview URL — CORS errors. Remove this return to re-enable.
-  return;
-  var SLUG = 'bedliner';
-
-  /* ── helpers ── */
-  function setText(selectors, value) {
-    if (!value) return;
-    selectors.forEach(function (sel) {
-      document.querySelectorAll(sel).forEach(function (el) {
-        el.textContent = value;
-      });
-    });
-  }
-
-
-  function buildFaqHtml(faqs) {
-    return faqs.map(function (faq, i) {
-      var q = faq.question || faq.name || '';
-      var a = faq.answer   || (faq.acceptedAnswer && faq.acceptedAnswer.text) || '';
-      var id = 'cms-faq-' + i;
-      return [
-        '<div class="faq-item">',
-        '  <button class="faq-btn" aria-expanded="false" aria-controls="' + id + '">',
-        '    <span class="faq-question">' + escHtml(q) + '</span>',
-        '    <span class="faq-icon" aria-hidden="true">',
-        '      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">',
-        '        <line x1="12" y1="5" x2="12" y2="19"/>',
-        '        <line x1="5"  y1="12" x2="19" y2="12"/>',
-        '      </svg>',
-        '    </span>',
-        '  </button>',
-        '  <div class="faq-answer" id="' + id + '">',
-        '    <p>' + escHtml(a) + '</p>',
-        '  </div>',
-        '</div>'
-      ].join('\n');
-    }).join('\n');
-  }
-
-  function escHtml(str) {
-    return String(str)
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;');
-  }
-
-  function wireFaqAccordion(container) {
-    container.querySelectorAll('.faq-btn').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var expanded = btn.getAttribute('aria-expanded') === 'true';
-        var answerId = btn.getAttribute('aria-controls');
-        var answer   = answerId ? document.getElementById(answerId) : null;
-        if (!answer) answer = btn.parentElement.querySelector('.faq-answer');
-        btn.setAttribute('aria-expanded', String(!expanded));
-        if (answer) answer.classList.toggle('open', !expanded);
-      });
-    });
-  }
-
-  /* ── tag main form ── */
-  var mainForm = document.querySelector('form');
-  if (mainForm && !mainForm.hasAttribute('data-cms-form')) {
-    mainForm.setAttribute('data-cms-form', 'retail');
-  }
-
-  /* ── fetch service data ── */
-  fetch(CMS_BASE + '/api/public/services?slug=' + SLUG)
-    .then(function (r) { return r.ok ? r.json() : null; })
-    .then(function (data) {
-      if (!data) return;
-      var service = data.docs ? data.docs[0] : data;
-      if (!service) return;
-
-      /* price: intentionally not rendered — no pricing is published */
-
-      /* tagline */
-      setText(['.service-tagline', '[data-cms="tagline"]'], service.tagline);
-
-      /* turnaround */
-      setText(['.service-turnaround', '[data-cms="turnaround"]'], service.turnaround);
-
-      /* warranty */
-      setText(['.service-warranty', '[data-cms="warranty"]'], service.warranty);
-
-      /* SEO */
-      if (service.seo) {
-        if (service.seo.metaTitle)       document.title = service.seo.metaTitle;
-        if (service.seo.metaDescription) {
-          var metaDesc = document.querySelector('meta[name="description"]');
-          if (metaDesc) metaDesc.setAttribute('content', service.seo.metaDescription);
-        }
-      }
-
-      /* JSON-LD prices */
-    })
-    .catch(function () { /* CMS unavailable — hardcoded content remains */ });
-
-  /* ── fetch FAQs ── */
-  fetch(CMS_BASE + '/api/public/faqs?service=' + SLUG)
-    .then(function (r) { return r.ok ? r.json() : null; })
-    .then(function (data) {
-      if (!data) return;
-      var faqs = data.docs || data;
-      if (!Array.isArray(faqs) || faqs.length === 0) return;
-
-      /* find the FAQ container — support both class names used across pages */
-      var container = document.querySelector('.faq-list, .faq-accordion');
-      if (!container) return;
-
-      container.innerHTML = buildFaqHtml(faqs);
-      wireFaqAccordion(container);
-    })
-    .catch(function () { /* CMS unavailable — hardcoded FAQs remain */ });
-}());
-</script>
-
-<script src="../animations.js" defer></script>
-
-<!-- Floating quote CTA -->
-<div class="float-cta" aria-hidden="true">
-  <a href="../quote.html" class="float-cta-btn">
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-    Get a Quote
-  </a>
-</div>
-
-
-  <!-- Mobile nav accordion v3 -->
-  <script>
-  (function(){
-    document.querySelectorAll('.nav-mobile-section-trigger').forEach(function(btn){
-      btn.addEventListener('click',function(){
-        var id=btn.getAttribute('data-target'),body=document.getElementById(id),open=body&&body.classList.contains('open');
-        document.querySelectorAll('.nav-mobile-section-body').forEach(function(b){b.classList.remove('open');});
-        document.querySelectorAll('.nav-mobile-section-trigger').forEach(function(b){b.classList.remove('open');b.setAttribute('aria-expanded','false');});
-        if(!open&&body){body.classList.add('open');btn.classList.add('open');btn.setAttribute('aria-expanded','true');}
-      });
-    });
-    var h=document.getElementById('hamburger'),m=document.getElementById('nav-mobile'),c=document.getElementById('nav-close');
-    if(h&&m){h.addEventListener('click',function(){m.classList.add('open');document.body.style.overflow='hidden';});}
-    if(c&&m){c.addEventListener('click',function(){m.classList.remove('open');document.body.style.overflow='';});}
-  })();
-  </script>
-<script src="../reviews.js" defer></script>
-
-<!-- Mobile action bar (<=768px): Call / Get a Quote -->
+<script src="/reviews.js" defer></script>
 <nav class="mobile-action-bar" aria-label="Quick actions">
   <a href="tel:+13013041419" class="mab-btn mab-call"><svg class="mab-ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13.1a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2.24H6.6a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.16 6.16l.98-.98a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>Call</span></a>
   <a href="../quote.html?service=bedliner" class="mab-btn mab-quote">Get a Quote</a>
